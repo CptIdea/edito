@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const finalName = (type === 'file' && !predefinedName) ? name.replace(/\.md$/i, '') : name;
         try {
             ui.setSyncStatus('loading', `Creating ${type}...`);
-            await api.createItem(finalName, type, state.currentFolder);
+            await api.createItem(type, finalName, state.currentFolder);
             if (!predefinedName) ui.showNotification(`${type} "${finalName}" created.`, 'success');
             ui.setSyncStatus('');
             return state.currentFolder ? `${state.currentFolder}/${finalName}.md` : `${finalName}.md`;
